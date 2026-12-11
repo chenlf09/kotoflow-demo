@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KotoFlow — Your First Month in Tokyo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="mode-romaji show-en">
+  <!-- Minimal Editorial Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">言</div>
+        <div>
+          <div class="brand-name">KotoFlow <span class="brand-jp">言葉フロー</span></div>
+          <div class="brand-sub">Your First Month in Tokyo · Interactive Prototype</div>
+        </div>
+      </div>
+
+      <nav class="scene-nav" aria-label="Navigation">
+        <button class="scene-tab active" data-view="map" type="button">🗺️ Tokyo Map</button>
+        <button class="scene-tab" data-view="cafe" type="button">☕ Haru's Cafe</button>
+        <button class="scene-tab" data-view="kyoto" type="button">🍵 Aoi's Tea House</button>
+      </nav>
+
+      <div class="progress-pill" aria-label="Neighborhood bond">
+        <span class="prog-dot"></span>
+        <span>Day 1 · <strong id="hud-friends">0 / 2</strong> Friends</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- ==================== VIEW 1: INTERACTIVE TOKYO MAP ==================== -->
+    <section class="map-view" id="map-view">
+      <div class="map-card">
+        <div class="map-header">
+          <div>
+            <span class="map-kicker">Shimokitazawa, Tokyo · Day 1 · Rainy Morning</span>
+            <h1>Become a regular in your Tokyo neighborhood.</h1>
+            <p>Start with simple, natural Japanese—no drills, no stiff textbooks. Every reply shapes how your neighbors react and what they remember about you.</p>
+          </div>
+          <button class="custom-pin-btn" id="open-custom-btn" type="button">✨ Drop a Custom Spot</button>
+        </div>
+
+        <!-- Illustrated Interactive Watercolor Map -->
+        <div class="map-canvas">
+          <img src="images/tokyo-map.jpg" alt="Hand-painted illustrated map of Shimokitazawa, Tokyo" class="map-bg" />
+          <div class="map-overlay-tint"></div>
+
+          <!-- Walking Path SVG connecting Haru -> Aoi -->
+          <svg class="map-path-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 35 45 Q 50 40, 64 54" fill="none" stroke="rgba(255,255,255,0.88)" stroke-width="0.65" stroke-dasharray="1.5 1.3" />
+          </svg>
+
+          <!-- Pin 1: Haru's Vinyl Cafe -->
+          <button class="map-pin pin-playable pin-haru" id="pin-cafe" type="button">
+            <span class="pin-pulse" id="pulse-cafe"></span>
+            <img src="images/portrait-haru.jpg" alt="Haru" class="pin-avatar" />
+            <span class="pin-body">
+              <span class="pin-title">Haru's Vinyl Cafe</span>
+              <span class="pin-meta" id="pin-cafe-status">Start Day 1 · Branching Story</span>
+            </span>
+          </button>
+
+          <!-- Pin 2: Aoi's Corner Tea House -->
+          <button class="map-pin pin-playable pin-aoi" id="pin-kyoto" type="button">
+            <span class="pin-pulse hidden" id="pulse-kyoto"></span>
+            <img src="images/portrait-aoi.jpg" alt="Aoi" class="pin-avatar" />
+            <span class="pin-body">
+              <span class="pin-title">Aoi's Tea House</span>
+              <span class="pin-meta" id="pin-kyoto-status">First Visit · 2 min</span>
+            </span>
+          </button>
+
+          <!-- Pin 3: Midnight Ramen Stall -->
+          <button class="map-pin pin-teaser pin-ramen" data-teaser="ramen" type="button">
+            <span class="pin-emoji">🍜</span>
+            <span class="pin-body">
+              <span class="pin-title">Midnight Ramen</span>
+              <span class="pin-meta">Day 3 · Beta</span>
+            </span>
+          </button>
+
+          <!-- Pin 4: Old Bookshop -->
+          <button class="map-pin pin-teaser pin-books" data-teaser="books" type="button">
+            <span class="pin-emoji">📚</span>
+            <span class="pin-body">
+              <span class="pin-title">Old Bookshop</span>
+              <span class="pin-meta">Day 4 · Beta</span>
+            </span>
+          </button>
+
+          <!-- Dynamic Custom Spot Preview Pin -->
+          <button class="map-pin pin-custom hidden" id="pin-custom" type="button">
+            <span class="pin-emoji">✨</span>
+            <span class="pin-body">
+              <span class="pin-title" id="pin-custom-title">Custom Spot</span>
+              <span class="pin-meta">Preview · Beta</span>
+            </span>
+          </button>
+
+          <!-- Living LINE-style Message Notification from Haru (appears after Cafe!) -->
+          <div class="line-msg-popup hidden" id="line-msg-popup" aria-live="polite">
+            <div class="lmp-head">
+              <img src="images/portrait-haru.jpg" alt="Haru" class="lmp-avatar" />
+              <div class="lmp-sender">
+                <strong>Haru · Just now</strong>
+                <span>💬 Voice Note from down the street</span>
+              </div>
+              <button class="lmp-play" id="lmp-play" type="button">🔊 Play</button>
+              <button class="lmp-close" id="lmp-close" type="button" aria-label="Close">✕</button>
+            </div>
+            <p class="lmp-jp">あ、<ruby>雨<rt>あめ</rt></ruby>やみましたよ！アオイにも<ruby>連絡<rt>れんらく</rt></ruby>しておいたからね ☕</p>
+            <p class="lmp-romaji">A, ame yamimashita yo! Aoi ni mo renraku shite oita kara ne ☕</p>
+            <p class="lmp-en">"Oh, the rain just stopped! I texted Aoi for you too ☕"</p>
+            <div class="lmp-replies" id="lmp-replies">
+              <button type="button" class="lmp-chip" data-reply="arigatou">ありがとう！ (Thanks!)</button>
+              <button type="button" class="lmp-chip" data-reply="ashita">また明日！ (See you tomorrow!)</button>
+            </div>
+            <div class="lmp-sent hidden" id="lmp-sent"></div>
+          </div>
+
+          <!-- Map Teaser Popover Bar -->
+          <div class="map-teaser-bar hidden" id="map-teaser-bar">
+            <span id="map-teaser-text"></span>
+            <button class="teaser-close" id="map-teaser-close" type="button">✕</button>
+          </div>
+        </div>
+
+        <!-- Neighbor Directory Strip -->
+        <div class="neighbors-strip">
+          <div class="neighbor-tile neighbor-featured" id="tile-cafe">
+            <img src="images/portrait-haru.jpg" alt="Haru and Mochi" class="nt-avatar" />
+            <div class="nt-info">
+              <div class="nt-top">
+                <strong>Haru Sato &amp; Mochi</strong>
+                <span class="rel-badge" id="tile-cafe-rel">First Visit</span>
+              </div>
+              <p>Former Shibuya book designer who opened a 6-seat vinyl cafe. Spins 70s jazz on rainy mornings; his cat Mochi naps by the kettle.</p>
+              <span class="nt-pattern">Starts super simple · True branching reactions</span>
+            </div>
+            <button class="nt-go" data-go="cafe" type="button">Step Inside →</button>
+          </div>
+
+          <div class="neighbor-tile" id="tile-kyoto">
+            <img src="images/portrait-aoi.jpg" alt="Aoi" class="nt-avatar" />
+            <div class="nt-info">
+              <div class="nt-top">
+                <strong>Aoi · Lantern Tea House</strong>
+                <span class="rel-badge" id="tile-kyoto-rel">First Visit</span>
+              </div>
+              <p id="tile-kyoto-bio">Haru's longtime friend down the lane. Serves warm roasted tea and one seasonal sweet each evening.</p>
+              <span class="nt-pattern">Remembers your visit to Haru · Pattern: <strong>〜をください</strong></span>
+            </div>
+            <button class="nt-go" data-go="kyoto" type="button">Step Inside →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: INSIDE THE NEIGHBORHOOD SCENE ==================== -->
+    <section class="story-card hidden" id="scene-view">
+      <div class="scene-canvas">
+        <img id="scene-img" src="images/scene-cafe.jpg" alt="Tokyo neighborhood scene" />
+        <div class="scene-scrim"></div>
+
+        <!-- Top Floating HUD -->
+        <div class="canvas-top">
+          <div class="canvas-top-left">
+            <button class="back-map-btn" id="btn-back-map" type="button">← Map</button>
+            <div class="bond-pill" aria-label="Character bond level">
+              <span class="bond-heart" id="bond-heart">🤍</span>
+              <div class="bond-col">
+                <span class="bond-label" id="bond-label">First Visit</span>
+                <div class="bond-track"><div class="bond-fill" id="bond-fill" style="width: 15%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- UX 1: Gradual Scaffolding Strip -->
+          <div class="scaffold-bar" role="group" aria-label="Reading aid level">
+            <div class="scaffold-seg" id="scaffold-seg">
+              <button class="scaf-btn active" data-mode="romaji" type="button">Romaji</button>
+              <button class="scaf-btn" data-mode="kana" type="button">かな</button>
+              <button class="scaf-btn" data-mode="pure" type="button">Pure</button>
+            </div>
+            <button class="en-toggle active" id="en-toggle" type="button">EN</button>
+          </div>
+        </div>
+
+        <!-- Subtle Story / Bond Notice -->
+        <div class="soft-notice hidden" id="soft-notice" aria-live="polite"></div>
+
+        <!-- Character Dialogue Card -->
+        <div class="dialogue-wrap">
+          <div class="dialogue-box">
+            <div class="dialogue-character-row">
+              <button class="portrait-btn" id="btn-char-profile" type="button" title="View character profile">
+                <img id="char-portrait" src="images/portrait-haru.jpg" alt="Character portrait" class="char-portrait" />
+                <span class="portrait-badge">Bio</span>
+              </button>
+
+              <div class="dialogue-content-col">
+                <div class="dialogue-meta">
+                  <div class="speaker-group">
+                    <span class="speaker-name" id="speaker-name">Haru Sato</span>
+                    <span class="speaker-mood" id="speaker-mood">🌧️ Rainy Morning</span>
+                    <span class="pace-badge" id="pace-badge">Step 1 · Easy</span>
+                  </div>
+
+                  <!-- UX 2: In-Place Simpler + Studio Neural Audio -->
+                  <div class="dialogue-actions">
+                    <button class="pill-btn" id="btn-listen" type="button">
+                      🔊 <span id="listen-label">Listen</span>
+                    </button>
+                    <button class="pill-btn pill-btn-soft" id="btn-simpler" type="button" title="Rephrase in simpler, slower Japanese">
+                      🌀 <span id="simpler-label">Simpler</span>
+                    </button>
+                    <button class="pill-btn" id="btn-tip" type="button" title="Quick culture & phrase tip">
+                      💡 <span>Tip</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Progressive Natural Japanese Line -->
+                <p class="line-jp" id="line-jp"></p>
+                <p class="line-romaji" id="line-romaji"></p>
+                <p class="line-en" id="line-en"></p>
+              </div>
+            </div>
+
+            <!-- Collapsible Character Profile Drawer -->
+            <div class="profile-drawer hidden" id="profile-drawer">
+              <div class="pd-grid">
+                <div>
+                  <span class="pd-label">About Neighbor</span>
+                  <p id="pd-about"></p>
+                </div>
+                <div>
+                  <span class="pd-label">Quirk &amp; Sidekick</span>
+                  <p id="pd-quirk"></p>
+                </div>
+                <div>
+                  <span class="pd-label">Remembers About You</span>
+                  <p id="pd-memory"></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Collapsible Cultural Tip -->
+            <div class="tip-strip hidden" id="tip-strip">
+              <span id="tip-text"></span>
+            </div>
+
+            <!-- Lightweight Inline Word Chip -->
+            <div class="word-chip-bar hidden" id="word-chip-bar">
+              <div class="wc-left">
+                <strong class="wc-jp" id="wc-jp"></strong>
+                <span class="wc-romaji" id="wc-romaji"></span>
+                <span class="wc-meaning" id="wc-meaning"></span>
+              </div>
+              <div class="wc-right">
+                <button class="wc-speak" id="wc-speak" type="button">🔊 Hear</button>
+                <button class="wc-close" id="wc-close" type="button" aria-label="Close">✕</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Otome-Inspired Natural Branching Reply Area -->
+      <div class="reply-area" id="reply-area">
+        <div class="reply-header">
+          <div class="reply-header-left">
+            <span class="turn-pill" id="turn-pill">Your Reply</span>
+            <span class="story-beat" id="story-beat">Pick how you want to respond — Haru reacts differently to each vibe</span>
+          </div>
+          <span class="reply-hint">Tap 🔊 to hear first, then tap a card to reply</span>
+        </div>
+
+        <div class="choices-grid" id="choices-grid">
+          <!-- 3 distinct vibe cards rendered dynamically -->
+        </div>
+      </div>
+
+      <!-- Neighborhood Diary Overlay (End of Scene) -->
+      <div class="pocket-overlay hidden" id="pocket-overlay">
+        <div class="pocket-card">
+          <div class="diary-portrait-row">
+            <img id="diary-avatar" src="images/portrait-haru.jpg" alt="Neighbor portrait" class="diary-avatar" />
+            <div class="diary-head-text">
+              <span class="pocket-kicker" id="diary-kicker">💛 Bond Lv.2 · Friendly Face</span>
+              <h2 id="pocket-title">You became a Friendly Face at Haru's Cafe!</h2>
+            </div>
+          </div>
+
+          <div class="notebook-box" id="notebook-box"></div>
+
+          <div class="pocket-pattern-box">
+            <div class="pp-left">
+              <span class="pp-tag">Everyday Pattern You Used Naturally</span>
+              <strong class="pp-jp" id="pp-jp"></strong>
+              <span class="pp-romaji" id="pp-romaji"></span>
+              <span class="pp-en" id="pp-en"></span>
+            </div>
+            <button class="pp-play" id="pp-play" type="button">🔊 Replay</button>
+          </div>
+
+          <div class="pocket-words-label">Words from your conversation (tap to hear):</div>
+          <div class="pocket-words" id="pocket-words"></div>
+
+          <div class="memory-callout" id="memory-callout"></div>
+
+          <div class="pocket-actions">
+            <button class="btn-primary" id="btn-diary-map" type="button">🗺️ Step Outside to Tokyo Map →</button>
+            <button class="btn-ghost" id="btn-replay-branch" type="button">↻ Try Another Conversation Path</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Custom Spot Modal -->
+  <div class="modal-backdrop hidden" id="custom-modal" role="dialog" aria-modal="true" aria-labelledby="custom-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span class="modal-kicker">✨ Grow Your Tokyo Map (Beta)</span>
+        <button class="teaser-close" id="close-custom-btn" type="button" aria-label="Close">✕</button>
+      </div>
+      <h2 id="custom-title">Where in Japan do you want to visit next?</h2>
+      <p>In the live KotoFlow Beta, drop any custom pin on your neighborhood map—AI creates a warm local neighbor and a natural everyday conversation tailored to your pace.</p>
+      <input type="text" id="custom-spot-input" class="modal-input" placeholder="e.g., A cozy hair salon in Shibuya, or a neighborhood bakery..." />
+      <div class="modal-chips" id="modal-chips">
+        <button type="button" class="idea-chip">🥐 Morning bakery in Daikanyama</button>
+        <button type="button" class="idea-chip">✂️ Hair salon in Shibuya</button>
+        <button type="button" class="idea-chip">🏪 Late-night konbini checkout</button>
+      </div>
+      <button class="btn-primary modal-submit" id="custom-submit-btn" type="button">Drop Pin on Map ✨</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>
+      <strong>KotoFlow</strong> · Language isn't a checklist—it's becoming a regular in a warm Tokyo neighborhood.
+      <br />
+      Interactive MVP Prototype for the <strong>Canva Collective Fund</strong> · Built by Lufan Chen.
+    </p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
