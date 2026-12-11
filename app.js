@@ -15,6 +15,94 @@ const WORDS = {
   atatakai: { jp: "温かい", romaji: "atatakai", meaning: "warm", audio: "w_atatakai" }
 };
 
+/* Grammar Patterns, Everyday Phrases & Polite / Keigo Expressions */
+const GRAMMAR = {
+  irasshaimase: {
+    tag: "Polite · Keigo",
+    jp: "いらっしゃいませ",
+    romaji: "irasshaimase",
+    meaning: "Welcome! (Shop/cafe honorific greeting — staff say it; customers just smile or nod!)",
+    audio: "g_irasshaimase"
+  },
+  desune: {
+    tag: "Everyday Phrase",
+    jp: "〜ですね",
+    romaji: "~ desu ne",
+    meaning: "Isn't it ~? (Softens a statement to invite warm agreement — key to friendly Japanese!)",
+    audio: "g_desune"
+  },
+  yokattara: {
+    tag: "Polite · Soft Invite",
+    jp: "よかったら",
+    romaji: "yokattara",
+    meaning: "If you'd like... (Gentle, zero-pressure way to suggest or invite someone)",
+    audio: "g_yokattara"
+  },
+  tameshite: {
+    tag: "Key Pattern",
+    jp: "〜を試してみたいです",
+    romaji: "~ o tameshite mitai desu",
+    meaning: "I'd love to try ~ (Verb て-form + みたいです — curious, warm, and polite!)",
+    audio: "pat_tameshite"
+  },
+  onegaishimasu: {
+    tag: "Polite · Essential",
+    jp: "お願いします",
+    romaji: "onegaishimasu",
+    meaning: "Please / I'd appreciate it (Universal polite request when ordering or asking for help)",
+    audio: "g_onegaishimasu"
+  },
+  tokorode: {
+    tag: "Everyday Phrase",
+    jp: "ところで",
+    romaji: "tokoro de",
+    meaning: "By the way... (Natural bridge to gently shift a conversation to a new topic)",
+    audio: "g_tokorode"
+  },
+  omata: {
+    tag: "Polite · Keigo",
+    jp: "お待たせしました",
+    romaji: "omatase shimashita",
+    meaning: "Sorry to keep you waiting (Humble keigo heard every time coffee or food arrives!)",
+    audio: "g_omata"
+  },
+  kitene: {
+    tag: "Warm Casual Shift",
+    jp: "〜来てね",
+    romaji: "~ kite ne",
+    meaning: "Come visit, okay? (Dropping です/ます softly signals you're becoming real friends!)",
+    audio: "g_kitene"
+  },
+  ikaga: {
+    tag: "Polite · Keigo",
+    jp: "いかがですか",
+    romaji: "ikaga desu ka",
+    meaning: "Would you like ~? / How about ~? (Polite keigo form of どうですか used by hosts)",
+    audio: "g_ikaga"
+  },
+  kudasai: {
+    tag: "Key Pattern",
+    jp: "〜をください",
+    romaji: "~ o kudasai",
+    meaning: "Could I have ~, please? (The #1 everyday polite ordering phrase in Japan!)",
+    audio: "pat_kudasai"
+  },
+  kikimashita: {
+    tag: "Everyday Phrase",
+    jp: "〜から聞きましたよ",
+    romaji: "~ kara kikimashita yo",
+    meaning: "I heard from ~! (Adding よ warmly shares friendly news with you)",
+    audio: "g_kikimashita"
+  },
+  ittekudasai: {
+    tag: "Polite · Hospitality",
+    jp: "ゆっくりしていってくださいね",
+    romaji: "yukkuri shite itte kudasai ne",
+    meaning: "Please take your time and relax (Warm omotenashi hospitality phrasing in cafes)",
+    audio: "g_ittekudasai"
+  }
+};
+
 const TEASERS = {
   ramen: "🍜 Midnight Ramen Stall unlocks on Day 3 in Beta — order late-night ramen & chat with chef Kenji.",
   books: "📚 Old Bookshop & Stationery unlocks on Day 4 in Beta — browse paper goods & trade book picks."
@@ -54,12 +142,12 @@ const SCENES = {
         bondLabel: "First Visit",
         image: "images/scene-cafe.jpg",
         mood: "🌧️ Rainy Morning",
-        jpHtml: `いらっしゃいませ！{{ame}}、すごいですね。`,
+        jpHtml: `{{g:irasshaimase}}！{{ame}}、すごい{{g:desune:ですね}}。`,
         plain: "いらっしゃいませ！雨、すごいですね。",
         romaji: "Irasshaimase! Ame, sugoi desu ne.",
         en: "Welcome! Quite some rain out there, huh?",
         audio: "v5_h_open",
-        simpleJpHtml: `いらっしゃいませ！{{ame}}ですね。`,
+        simpleJpHtml: `{{g:irasshaimase}}！{{ame}}{{g:desune:ですね}}。`,
         simplePlain: "いらっしゃいませ！雨ですね。",
         simpleRomaji: "Irasshaimase! Ame desu ne.",
         simpleEn: "(Simpler) Welcome! It's raining, isn't it?",
@@ -115,7 +203,7 @@ const SCENES = {
         bondLabel: "Warming Up",
         image: "images/scene-cafe.jpg",
         mood: "😄 Proud Cat Dad",
-        jpHtml: `ふふ、もちっていいます。<ruby>雨<rt>あめ</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>はずっとここにいるんですよ。よかったら、<ruby>今日<rt>きょう</rt></ruby>の{{osusume}}の{{asairi}}コーヒー、どうですか？`,
+        jpHtml: `ふふ、もちっていいます。<ruby>雨<rt>あめ</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>はずっとここにいるんですよ。{{g:yokattara}}、<ruby>今日<rt>きょう</rt></ruby>の{{osusume}}の{{asairi}}コーヒー、どうですか？`,
         plain: "ふふ、もちっていいます。雨の日はずっとここにいるんですよ。よかったら、今日のおすすめの浅煎りコーヒー、どうですか？",
         romaji: "Fufu, Mochi tte iimasu. Ame no hi wa zutto koko ni irun desu yo. Yokattara, kyou no osusume no asairi koohii, dou desu ka?",
         en: "Haha, her name is Mochi. She stays right here all day when it rains. If you'd like, how about today's recommended light-roast coffee?",
@@ -130,7 +218,7 @@ const SCENES = {
           {
             vibe: "✨ Use Key Pattern",
             vibeClass: "pattern",
-            jpHtml: `ぜひ{{asairi}}を<ruby>試<rt>ため</rt></ruby>してみたいです！`,
+            jpHtml: `ぜひ{{asairi}}を{{g:tameshite:<ruby>試<rt>ため</rt></ruby>してみたいです}}！`,
             plain: "ぜひ浅煎りを試してみたいです！",
             romaji: "Zehi asairi o tameshite mitai desu!",
             en: "I'd definitely love to try the light roast!",
@@ -142,7 +230,7 @@ const SCENES = {
           {
             vibe: "🥛 Cozy w/ Milk",
             vibeClass: "warm",
-            jpHtml: `ホットにミルクを<ruby>少<rt>すこ</rt></ruby>しお<ruby>願<rt>ねが</rt></ruby>いします。`,
+            jpHtml: `ホットにミルクを<ruby>少<rt>すこ</rt></ruby>し{{g:onegaishimasu:お<ruby>願<rt>ねが</rt></ruby>いします}}。`,
             plain: "ホットにミルクを少しお願いします。",
             romaji: "Hotto ni miruku o sukoshi onegaishimasu.",
             en: "Hot with a little milk, please.",
@@ -176,7 +264,7 @@ const SCENES = {
           {
             vibe: "✨ Use Key Pattern",
             vibeClass: "pattern",
-            jpHtml: `ぜひ{{asairi}}を<ruby>試<rt>ため</rt></ruby>してみたいです！`,
+            jpHtml: `ぜひ{{asairi}}を{{g:tameshite:<ruby>試<rt>ため</rt></ruby>してみたいです}}！`,
             plain: "ぜひ浅煎りを試してみたいです！",
             romaji: "Zehi asairi o tameshite mitai desu!",
             en: "I'd definitely love to try the light roast!",
@@ -188,7 +276,7 @@ const SCENES = {
           {
             vibe: "🥛 Cozy w/ Milk",
             vibeClass: "warm",
-            jpHtml: `ホットにミルクを<ruby>少<rt>すこ</rt></ruby>しお<ruby>願<rt>ねが</rt></ruby>いします。`,
+            jpHtml: `ホットにミルクを<ruby>少<rt>すこ</rt></ruby>し{{g:onegaishimasu:お<ruby>願<rt>ねが</rt></ruby>いします}}。`,
             plain: "ホットにミルクを少しお願いします。",
             romaji: "Hotto ni miruku o sukoshi onegaishimasu.",
             en: "Hot with a little milk, please.",
@@ -222,7 +310,7 @@ const SCENES = {
           {
             vibe: "✨ Use Key Pattern",
             vibeClass: "pattern",
-            jpHtml: `ぜひ{{asairi}}を<ruby>試<rt>ため</rt></ruby>してみたいです！`,
+            jpHtml: `ぜひ{{asairi}}を{{g:tameshite:<ruby>試<rt>ため</rt></ruby>してみたいです}}！`,
             plain: "ぜひ浅煎りを試してみたいです！",
             romaji: "Zehi asairi o tameshite mitai desu!",
             en: "I'd definitely love to try the light roast!",
@@ -234,7 +322,7 @@ const SCENES = {
           {
             vibe: "🥛 Cozy w/ Milk",
             vibeClass: "warm",
-            jpHtml: `ホットにミルクを<ruby>少<rt>すこ</rt></ruby>しお<ruby>願<rt>ねが</rt></ruby>いします。`,
+            jpHtml: `ホットにミルクを<ruby>少<rt>すこ</rt></ruby>し{{g:onegaishimasu:お<ruby>願<rt>ねが</rt></ruby>いします}}。`,
             plain: "ホットにミルクを少しお願いします。",
             romaji: "Hotto ni miruku o sukoshi onegaishimasu.",
             en: "Hot with a little milk, please.",
@@ -253,7 +341,7 @@ const SCENES = {
         bondLabel: "Getting Closer",
         image: "images/haru-pouring.jpg",
         mood: "☕ Pouring Carefully",
-        jpHtml: `ブラックですね、いい<ruby>選<rt>えら</rt></ruby>び<ruby>方<rt>かた</rt></ruby>！…ところで、この<ruby>辺<rt>あた</rt></ruby>りには<ruby>最近<rt>さいきん</rt></ruby><ruby>引<rt>ひ</rt></ruby>っ<ruby>越<rt>こ</rt></ruby>してきたんですか？`,
+        jpHtml: `ブラック{{g:desune:ですね}}、いい<ruby>選<rt>えら</rt></ruby>び<ruby>方<rt>かた</rt></ruby>！…{{g:tokorode}}、この<ruby>辺<rt>あた</rt></ruby>りには<ruby>最近<rt>さいきん</rt></ruby><ruby>引<rt>ひ</rt></ruby>っ<ruby>越<rt>こ</rt></ruby>してきたんですか？`,
         plain: "ブラックですね、いい選び方！ところで、この辺りには最近引っ越してきたんですか？",
         romaji: "Burakku desu ne, ii erabikata! Tokoro de, kono atari ni wa saikin hikkoshite kitan desu ka?",
         en: "Black—great choice! ...By the way, did you just move into this neighborhood recently?",
@@ -341,7 +429,7 @@ const SCENES = {
         bondLabel: "Friendly Face ✨",
         image: "images/haru-postcard.jpg",
         mood: "💛 Cheering You On",
-        jpHtml: `ぜんぜん<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>！すごく<ruby>自然<rt>しぜん</rt></ruby>ですよ。よかったら<ruby>毎日<rt>まいにち</rt></ruby>もちと<ruby>話<rt>はな</rt></ruby>しに<ruby>来<rt>き</rt></ruby>てね。どうぞ、お<ruby>待<rt>ま</rt></ruby>たせしました！`,
+        jpHtml: `ぜんぜん<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>！すごく<ruby>自然<rt>しぜん</rt></ruby>ですよ。{{g:yokattara}}<ruby>毎日<rt>まいにち</rt></ruby>もちと<ruby>話<rt>はな</rt></ruby>しに{{g:kitene:<ruby>来<rt>き</rt></ruby>てね}}。どうぞ、{{g:omata:お<ruby>待<rt>ま</rt></ruby>たせしました}}！`,
         plain: "ぜんぜん大丈夫！すごく自然ですよ。よかったら毎日もちと話しに来てね。どうぞ、お待たせしました！",
         romaji: "Zenzen daijoubu! Sugoku shizen desu yo. Yokattara mainichi Mochi to hanashi ni kite ne. Douzo, omatase shimashita!",
         en: "Don't worry at all—you sound so natural! Come chat with me and Mochi every day if you'd like. Here's your coffee!",
@@ -428,12 +516,12 @@ const SCENES = {
         bondLabel: "First Visit",
         image: "images/scene-kyoto.jpg",
         mood: "🏮 Golden Hour",
-        jpHtml: `こんばんは。{{atatakai}}{{ocha}}、いかがですか？`,
+        jpHtml: `こんばんは。{{atatakai}}{{ocha}}、{{g:ikaga}}？`,
         plain: "こんばんは。温かいお茶、いかがですか？",
         romaji: "Konbanwa. Atatakai ocha, ikaga desu ka?",
         en: "Good evening. Would you like some warm tea?",
         audio: "v5_a_open",
-        memoryJpHtml: `あ！ハルさんから<ruby>聞<rt>き</rt></ruby>きましたよ！{{atatakai}}{{ocha}}、いかがですか？`,
+        memoryJpHtml: `あ！ハルさんから{{g:kikimashita:<ruby>聞<rt>き</rt></ruby>きましたよ}}！{{atatakai}}{{ocha}}、{{g:ikaga}}？`,
         memoryPlain: "あ！ハルさんから聞きましたよ！温かいお茶、いかがですか？",
         memoryRomaji: "A! Haru-san kara kikimashita yo! Atatakai ocha, ikaga desu ka?",
         memoryEn: "Oh! Haru just texted me about you! Would you like some warm tea?",
@@ -448,7 +536,7 @@ const SCENES = {
           {
             vibe: "🍵 Warm Tea",
             vibeClass: "pattern",
-            jpHtml: `はい、{{atatakai}}{{ocha}}をください！`,
+            jpHtml: `はい、{{atatakai}}{{ocha}}{{g:kudasai:をください}}！`,
             plain: "はい、温かいお茶をください！",
             romaji: "Hai, atatakai ocha o kudasai!",
             en: "Yes, warm tea please!",
@@ -459,7 +547,7 @@ const SCENES = {
           {
             vibe: "🍡 Tea & Sweets",
             vibeClass: "warm",
-            jpHtml: `{{ocha}}と{{wagashi}}をください！`,
+            jpHtml: `{{ocha}}と{{wagashi}}{{g:kudasai:をください}}！`,
             plain: "お茶と和菓子をください！",
             romaji: "Ocha to wagashi o kudasai!",
             en: "Could I have tea and Japanese sweets?",
@@ -475,7 +563,7 @@ const SCENES = {
         bondLabel: "Friendly Face ✨",
         image: "images/scene-kyoto.jpg",
         mood: "🍵 Cozy Evening",
-        jpHtml: `はい、どうぞ！<ruby>今日<rt>きょう</rt></ruby>の{{osusume}}の{{wagashi}}も<ruby>一緒<rt>いっしょ</rt></ruby>に。ゆっくりしていってくださいね。`,
+        jpHtml: `はい、どうぞ！<ruby>今日<rt>きょう</rt></ruby>の{{osusume}}の{{wagashi}}も<ruby>一緒<rt>いっしょ</rt></ruby>に。{{g:ittekudasai:ゆっくりしていってくださいね}}。`,
         plain: "はい、どうぞ！今日のおすすめの和菓子も一緒に。ゆっくりしていってくださいね。",
         romaji: "Hai, douzo! Kyou no osusume no wagashi mo issho ni. Yukkuri shite itte kudasai ne.",
         en: "Here you go! With today's recommended sweet too. Please relax and stay a while.",
@@ -582,6 +670,7 @@ const els = {
   tipStrip: document.getElementById("tip-strip"),
   tipText: document.getElementById("tip-text"),
   wordChipBar: document.getElementById("word-chip-bar"),
+  wcTag: document.getElementById("wc-tag"),
   wcJp: document.getElementById("wc-jp"),
   wcRomaji: document.getElementById("wc-romaji"),
   wcMeaning: document.getElementById("wc-meaning"),
@@ -654,11 +743,17 @@ function showNotice(text) {
 }
 
 function parseWords(htmlStr) {
-  return htmlStr.replace(/\{\{(\w+)\}\}/g, (_, wordId) => {
-    const w = WORDS[wordId];
-    if (!w) return wordId;
-    return `<button type="button" class="kw" data-word="${wordId}">${w.jp}</button>`;
-  });
+  return htmlStr
+    .replace(/\{\{g:(\w+)(?::([^}]+))?\}\}/g, (_, gId, customSurface) => {
+      const g = GRAMMAR[gId];
+      if (!g) return customSurface || gId;
+      return `<button type="button" class="kg" data-gram="${gId}">${customSurface || g.jp}</button>`;
+    })
+    .replace(/\{\{(\w+)\}\}/g, (_, wordId) => {
+      const w = WORDS[wordId];
+      if (!w) return wordId;
+      return `<button type="button" class="kw" data-word="${wordId}">${w.jp}</button>`;
+    });
 }
 
 let activeWordAudio = null;
@@ -666,9 +761,24 @@ function showWordChip(wordId) {
   const w = WORDS[wordId];
   if (!w) return;
   activeWordAudio = w.audio;
+  els.wordChipBar.classList.remove("is-grammar");
+  els.wcTag.classList.add("hidden");
   els.wcJp.textContent = w.jp;
   els.wcRomaji.textContent = w.romaji;
   els.wcMeaning.textContent = `— ${w.meaning}`;
+  els.wordChipBar.classList.remove("hidden");
+}
+
+function showGrammarChip(gId) {
+  const g = GRAMMAR[gId];
+  if (!g) return;
+  activeWordAudio = g.audio;
+  els.wordChipBar.classList.add("is-grammar");
+  els.wcTag.textContent = g.tag;
+  els.wcTag.classList.remove("hidden");
+  els.wcJp.textContent = g.jp;
+  els.wcRomaji.textContent = g.romaji;
+  els.wcMeaning.textContent = `— ${g.meaning}`;
   els.wordChipBar.classList.remove("hidden");
 }
 
@@ -805,6 +915,9 @@ function renderNode(autoPlay = false) {
   els.lineJp.querySelectorAll(".kw").forEach(btn => {
     btn.addEventListener("click", () => showWordChip(btn.dataset.word));
   });
+  els.lineJp.querySelectorAll(".kg").forEach(btn => {
+    btn.addEventListener("click", () => showGrammarChip(btn.dataset.gram));
+  });
 
   els.tipText.textContent = node.tip;
   els.tipStrip.classList.add("hidden");
@@ -836,11 +949,17 @@ function renderNode(autoPlay = false) {
       playClip(ch.audio, false);
     });
 
-    // Clickable underlined words inside choices too!
+    // Clickable underlined words & grammar expressions inside choices too!
     card.querySelectorAll(".kw").forEach(btn => {
       btn.addEventListener("click", e => {
         e.stopPropagation();
         showWordChip(btn.dataset.word);
+      });
+    });
+    card.querySelectorAll(".kg").forEach(btn => {
+      btn.addEventListener("click", e => {
+        e.stopPropagation();
+        showGrammarChip(btn.dataset.gram);
       });
     });
 
